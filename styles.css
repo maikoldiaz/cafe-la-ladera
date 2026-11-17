@@ -1,0 +1,70 @@
+/* Café La Ladera · estilos */
+
+/* 1. El ancho que escribo incluye el relleno y el borde */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Base: pensada primero para una pantalla angosta */
+body {
+  max-width: 60rem;          /* no crece sin límite en pantallas grandes */
+  margin: 0 auto;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1rem;           /* el tamaño que la persona eligió en su navegador */
+  line-height: 1.5;
+  color: #222;
+}
+
+header {
+  background: #4a2c1d;
+  color: #fff;
+  padding: 1rem;
+}
+
+.sub {
+  color: #8a6a55;
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;             /* Flexbox: elementos en una fila */
+  flex-wrap: wrap;           /* si no caben, bajan a la siguiente línea */
+  gap: 0.5rem 1.5rem;
+}
+
+nav a {
+  color: #fff;
+  font-weight: bold;
+}
+
+main {
+  padding: 0 1rem;
+}
+
+.photo {
+  width: 100%;               /* nunca más ancha que su contenedor */
+  height: auto;
+}
+
+.note {
+  color: #b9a597;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  margin-bottom: 0.75rem;
+  font: inherit;
+}
+
+footer {
+  border-top: 1px solid #ccc;
+  padding: 1rem;
+  color: #555;
+}
