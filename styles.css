@@ -68,3 +68,26 @@ footer {
   padding: 1rem;
   color: #555;
 }
+
+/* 3. La carta: una columna en el celular, tres cuando hay espacio */
+#product-list {
+  display: grid;             /* Grid: cuadrícula de filas y columnas */
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.product {
+  padding: 1rem;
+  border: 2px solid #a0643c;
+}
+
+.price {
+  font-weight: bold;
+  color: #7a3e1d;
+}
+
+@media (min-width: 48rem) {
+  #product-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
