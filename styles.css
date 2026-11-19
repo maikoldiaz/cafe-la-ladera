@@ -91,3 +91,10 @@ footer {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+.empty {
+  grid-column: 1 / -1;
+  padding: 1rem;
+  border: 2px dashed #999;
+  color: #555;
+}
