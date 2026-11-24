@@ -98,3 +98,72 @@ footer {
   border: 2px dashed #999;
   color: #555;
 }
+
+/* 4. Filtros, botones, formularios y mensajes */
+button {
+  font: inherit;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border: 2px solid #4a2c1d;
+  border-radius: 0.5rem;
+  background: #fff;
+  color: #4a2c1d;
+  cursor: pointer;
+}
+
+button:hover,
+button[aria-pressed="true"] {
+  background: #4a2c1d;
+  color: #fff;
+}
+
+#filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.product button {
+  margin-top: 0.25rem;
+}
+
+form {
+  max-width: 30rem;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border: 3px solid #b3261e;   /* el color acompaña al mensaje, no lo reemplaza */
+}
+
+#message,
+#tasting-message {
+  min-height: 1.5em;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: bold;
+}
+
+#message:empty,
+#tasting-message:empty {
+  padding: 0;
+}
+
+.error {
+  background: #fdecea;
+  color: #8c1d18;
+  border-left: 6px solid #b3261e;
+}
+
+.ok {
+  background: #eaf4e4;
+  color: #2d5a12;
+  border-left: 6px solid #3d6300;
+}
+
+.info {
+  background: #f3e4cf;
+  color: #4a2c1d;
+  border-left: 6px solid #a0643c;
+}

@@ -26,6 +26,11 @@
 
     <section id="menu-section">
       <h2>Nuestra carta</h2>
+      <div id="filters">
+        <button type="button" data-filter="all" aria-pressed="true">Todas</button>
+        <button type="button" data-filter="reservable" aria-pressed="false">Con reserva</button>
+        <button type="button" data-filter="walk-in" aria-pressed="false">Sin reserva</button>
+      </div>
       <div id="product-list"></div>
     </section>
 
@@ -45,6 +50,13 @@
         <input id="cups" name="cups" type="number" value="1">
         <button type="submit">Reservar</button>
       </form>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="bookings">
+      <h2>Reservas de hoy</h2>
+      <p id="left"></p>
+      <ul id="booking-list"></ul>
     </section>
 
     <section id="tasting">
