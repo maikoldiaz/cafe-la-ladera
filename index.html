@@ -62,6 +62,16 @@
     <section id="tasting">
       <h2>Cata del sábado</h2>
       <p class="note">Cafés de Urrao en la barra, de 10:00 a. m. a 12:00 m. Ocho cupos, $45.000 por persona y máximo 2 cupos por nombre.</p>
+      <p id="seats-left"></p>
+      <form id="tasting-form">
+        <label>Tu nombre</label>
+        <input id="tasting-name" name="tasting-name" type="text" autocomplete="off">
+        <label>Cupos</label>
+        <input id="seats" name="seats" type="number" value="1">
+        <button type="submit">Apartar</button>
+      </form>
+      <p id="tasting-message" role="status" aria-live="polite"></p>
+      <ul id="tasting-list"></ul>
     </section>
 
     <section id="hours">

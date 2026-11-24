@@ -172,3 +172,39 @@ form.addEventListener("submit", (event) => {
 
 renderProducts(products);
 renderBookings();
+
+// ===== La cata del sábado =====
+const tastingForm = document.querySelector("#tasting-form");
+const tastingName = document.querySelector("#tasting-name");
+const seatsField = document.querySelector("#seats");
+const tastingMessage = document.querySelector("#tasting-message");
+const seatsLeft = document.querySelector("#seats-left");
+const tastingList = document.querySelector("#tasting-list");
+
+const renderTasting = () => {
+  tastingList.replaceChildren();
+  tasting.forEach(({ name, seats }) => {
+    const item = document.createElement("li");
+    item.textContent = `${name} · ${seats} ${seatWord(seats)}`;
+    tastingList.append(item);
+  });
+  seatsLeft.textContent = `Quedan ${TASTING_SEATS - sumFor(tasting, "seats")} de ${TASTING_SEATS} cupos para el sábado.`;
+};
+
+tastingForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = tastingName.value.trim();
+  const seats = Number(seatsField.value);
+  const problem = checkTasting(tasting, name, seats);
+  if (problem) {
+    show(tastingMessage, "error", problem);
+    tastingName.focus();
+    return;
+  }
+  tasting.push({ name, seats });
+  renderTasting();
+  show(tastingMessage, "ok", `${seats} ${seatWord(seats)} para ${name}. Total: ${formatPrice(seats * TASTING_PRICE)}. Es un ensayo: quedó en esta página.`);
+  tastingName.focus();
+});
+
+renderTasting();
