@@ -23,7 +23,7 @@
   </header>
 
   <main>
-    <img class="photo" src="cafe.svg">
+    <img class="photo" src="cafe.svg" alt="Una taza de café humeante sobre la barra, con montañas al fondo">
 
     <section id="menu-section">
       <h2>Nuestra carta</h2>
@@ -39,15 +39,15 @@
       <h2>Reserva tu preparación</h2>
       <p class="note">Máximo 2 tazas por persona al día. Entre todas las preparaciones con reserva hacemos 50 tazas al día.</p>
       <form id="booking-form">
-        <label>Tu nombre</label>
+        <label for="name">Tu nombre</label>
         <input id="name" name="name" type="text" autocomplete="off">
-        <label>Preparación</label>
+        <label for="method">Preparación</label>
         <select id="method" name="method">
           <option>V60</option>
           <option>Kyoto drip</option>
           <option>Siphon</option>
         </select>
-        <label>Tazas</label>
+        <label for="cups">Tazas</label>
         <input id="cups" name="cups" type="number" value="1">
         <button type="submit">Reservar</button>
       </form>
@@ -65,9 +65,9 @@
       <p class="note">Cafés de Urrao en la barra, de 10:00 a. m. a 12:00 m. Ocho cupos, $45.000 por persona y máximo 2 cupos por nombre.</p>
       <p id="seats-left"></p>
       <form id="tasting-form">
-        <label>Tu nombre</label>
+        <label for="tasting-name">Tu nombre</label>
         <input id="tasting-name" name="tasting-name" type="text" autocomplete="off">
-        <label>Cupos</label>
+        <label for="seats">Cupos</label>
         <input id="seats" name="seats" type="number" value="1">
         <button type="submit">Apartar</button>
       </form>

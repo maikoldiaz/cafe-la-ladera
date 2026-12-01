@@ -167,3 +167,12 @@ select[aria-invalid="true"] {
   color: #4a2c1d;
   border-left: 6px solid #a0643c;
 }
+
+/* 5. Accesibilidad: el foco se ve siempre */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #1a5fb4;
+  outline-offset: 2px;
+}
