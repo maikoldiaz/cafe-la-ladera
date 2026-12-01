@@ -24,7 +24,7 @@ header {
 }
 
 .sub {
-  color: #8a6a55;
+  color: #f3e4cf;            /* claro sobre el fondo café: contraste mayor que 4.5:1 */
 }
 
 nav ul {
@@ -51,7 +51,7 @@ main {
 }
 
 .note {
-  color: #b9a597;
+  color: #555;
 }
 
 input,
