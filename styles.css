@@ -176,3 +176,31 @@ select:focus-visible {
   outline: 3px solid #1a5fb4;
   outline-offset: 2px;
 }
+
+/* 6. Visitas: una tarjeta por persona */
+#visit-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.visit {
+  padding: 1rem;
+  border: 2px solid #a0643c;
+  border-radius: 0.5rem;
+  background: #fbf3e8;
+}
+
+.visit h3 {
+  margin: 0 0 0.25rem;
+}
+
+.visit p {
+  margin: 0;
+}
+
+@media (min-width: 48rem) {
+  #visit-list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
