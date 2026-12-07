@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="styles.css">
   <script src="logic.js" defer></script>
   <script src="app.js" defer></script>
+  <script src="visits.js" defer></script>
 </head>
 <body>
   <header>
@@ -17,6 +18,7 @@
         <li><a href="#menu-section">Carta</a></li>
         <li><a href="#booking">Reserva</a></li>
         <li><a href="#tasting">Cata</a></li>
+        <li><a href="#visits">Visitas</a></li>
         <li><a href="#hours">Horario</a></li>
       </ul>
     </nav>
@@ -73,6 +75,12 @@
       </form>
       <p id="tasting-message" role="status" aria-live="polite"></p>
       <ul id="tasting-list"></ul>
+    </section>
+
+    <section id="visits">
+      <h2>Visitas</h2>
+      <p id="visit-note" role="status">Buscando las visitas…</p>
+      <div id="visit-list"></div>
     </section>
 
     <section id="hours">
