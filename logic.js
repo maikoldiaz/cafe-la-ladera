@@ -44,3 +44,22 @@ const checkTasting = (taken, name, seats) => {
   if (seats > left) return left === 0 ? "ya no quedan cupos." : `solo quedan ${left} cupos.`;
   return null;
 };
+
+// Visitas: cada una es un archivo visitas/<usuario>.json. Devuelve la visita o null si el texto no sirve.
+const parseVisit = (text) => {
+  try {
+    const data = JSON.parse(text);
+    const isText = (value) => typeof value === "string" && value.trim() !== "";
+    if (!isText(data.alias) || !isText(data.preparation) || !isText(data.neighborhood)) return null;
+    return {
+      alias: data.alias.trim(),
+      preparation: data.preparation.trim(),
+      neighborhood: data.neighborhood.trim(),
+      hour: isText(data.hour) ? data.hour.trim() : "",   // la hora es opcional
+    };
+  } catch (error) {
+    return null;   // el texto no es JSON
+  }
+};
+
+const isJsonFile = (item) => item.type === "file" && item.name.endsWith(".json");
