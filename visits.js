@@ -36,15 +36,21 @@ const loadVisits = async () => {
 
     let shown = 0;
     for (const file of files) {
-      const text = await (await fetch(file.download_url)).text();
-      const visit = parseVisit(text);
-      if (visit === null) {
-        // Un archivo mal escrito no rompe la página: se omite y queda el aviso en la consola.
-        console.warn(`La visita ${file.name} no es un JSON válido y no se muestra.`);
-        continue;
+      // Cada archivo se trata por separado: si uno falla, las demás visitas se siguen mostrando.
+      try {
+        const fileResponse = await fetch(file.download_url);
+        if (!fileResponse.ok) throw new Error(`GitHub respondió ${fileResponse.status}`);
+        const visit = parseVisit(await fileResponse.text());
+        if (visit === null) {
+          // Un archivo mal escrito no rompe la página: se omite y queda el aviso en la consola.
+          console.warn(`La visita ${file.name} no es un JSON válido y no se muestra.`);
+          continue;
+        }
+        visitList.append(createVisitCard(visit));
+        shown += 1;
+      } catch (error) {
+        console.warn(`No se pudo leer la visita ${file.name}: ${error.message}`);
       }
-      visitList.append(createVisitCard(visit));
-      shown += 1;
     }
     visitNote.textContent = shown === 0 ? "Todavía no hay visitas: sé la primera." : `${shown} ${shown === 1 ? "visita" : "visitas"} en el café.`;
   } catch (error) {
