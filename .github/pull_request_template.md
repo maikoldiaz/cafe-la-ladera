@@ -3,4 +3,6 @@
 ## Por qué
 
 ## Cómo probarlo
-Abre tu archivo `visitas/<tu-usuario>.json` en un validador de JSON o pega su contenido en la consola del navegador con `JSON.parse(...)`: no debe dar error.
+Abre la consola del navegador (F12) y pega tu JSON entre comillas simples dentro de `JSON.parse`, por ejemplo:
+`JSON.parse('{"alias":"Caro","preparation":"V60","neighborhood":"Belén"}')`
+Si no da error, el JSON es válido.
