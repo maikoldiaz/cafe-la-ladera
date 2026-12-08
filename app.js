@@ -149,10 +149,18 @@ tastingForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const name = tastingName.value.trim();
   const seats = Number(seatsField.value);
+  [tastingName, seatsField].forEach((field) => {
+    field.removeAttribute("aria-invalid");
+    field.removeAttribute("aria-describedby");
+  });
+
   const problem = checkTasting(tasting, name, seats);
   if (problem) {
     show(tastingMessage, "error", problem);
-    tastingName.focus();
+    const field = name === "" ? tastingName : seatsField;   // el campo que hay que corregir
+    field.setAttribute("aria-invalid", "true");
+    field.setAttribute("aria-describedby", "tasting-message");
+    field.focus();
     return;
   }
   tasting.push({ name, seats });
