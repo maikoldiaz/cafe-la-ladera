@@ -4,95 +4,143 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Café La Ladera</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script src="logic.js" defer></script>
   <script src="app.js" defer></script>
   <script src="visits.js" defer></script>
 </head>
 <body>
-  <header>
-    <h1>Café La Ladera</h1>
-    <p class="sub">Café de especialidad · Barrio Belén</p>
-    <nav>
-      <ul>
-        <li><a href="#menu-section">Carta</a></li>
-        <li><a href="#booking">Reserva</a></li>
-        <li><a href="#tasting">Cata</a></li>
-        <li><a href="#visits">Visitas</a></li>
-        <li><a href="#hours">Horario</a></li>
-      </ul>
-    </nav>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="#top">La Ladera</a>
+      <nav aria-label="Secciones de la página">
+        <ul>
+          <li><a href="#menu-section">Carta</a></li>
+          <li><a href="#booking">Reserva</a></li>
+          <li><a href="#tasting">Cata</a></li>
+          <li><a href="#visits">Visitas</a></li>
+          <li><a href="#hours">Horario</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <img class="photo" src="cafe.svg" alt="Una taza de café humeante sobre la barra, con montañas al fondo">
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <h1>Café La Ladera</h1>
+          <p class="sub">Café de especialidad · Barrio Belén</p>
+          <p class="lead">Filtrado a mano, al vacío o gota a gota, preparado frente a ti en la barra.</p>
+          <p class="actions">
+            <a class="button" href="#booking">Reservar una taza</a>
+            <a class="text-link" href="#menu-section">Ver la carta</a>
+          </p>
+          <ul class="facts">
+            <li><strong>8:00 a. m. – 8:00 p. m.</strong> todos los días</li>
+            <li><strong>50 tazas</strong> con reserva al día</li>
+            <li><strong>Sábado 10:00 a. m.</strong> cata de cafés de Urrao</li>
+          </ul>
+        </div>
+        <img class="photo" src="cafe.svg" width="600" height="640" alt="Dibujo de un filtro V60 sobre una taza, con una gota de café cayendo">
+      </div>
+    </section>
 
     <section id="menu-section">
-      <h2>Nuestra carta</h2>
-      <div id="filters">
-        <button type="button" data-filter="all" aria-pressed="true">Todas</button>
-        <button type="button" data-filter="reservable" aria-pressed="false">Con reserva</button>
-        <button type="button" data-filter="walk-in" aria-pressed="false">Sin reserva</button>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Nuestra carta</h2>
+          <div id="filters">
+            <button type="button" data-filter="all" aria-pressed="true">Todas</button>
+            <button type="button" data-filter="reservable" aria-pressed="false">Con reserva</button>
+            <button type="button" data-filter="walk-in" aria-pressed="false">Sin reserva</button>
+          </div>
+        </div>
+        <div id="product-list"></div>
       </div>
-      <div id="product-list"></div>
     </section>
 
-    <section id="booking">
-      <h2>Reserva tu preparación</h2>
-      <p class="note">Máximo 2 tazas por persona al día. Entre todas las preparaciones con reserva hacemos 50 tazas al día.</p>
-      <form id="booking-form">
-        <label for="name">Tu nombre</label>
-        <input id="name" name="name" type="text" autocomplete="off">
-        <label for="method">Preparación</label>
-        <select id="method" name="method">
-          <option>V60</option>
-          <option>Kyoto drip</option>
-          <option>Siphon</option>
-        </select>
-        <label for="cups">Tazas</label>
-        <input id="cups" name="cups" type="number" value="1">
-        <button type="submit">Reservar</button>
-      </form>
-      <p id="message" role="status" aria-live="polite"></p>
-    </section>
+    <div class="wrap split">
+      <section id="booking">
+        <h2>Reserva tu preparación</h2>
+        <p class="note">Máximo 2 tazas por persona al día. Entre todas las preparaciones con reserva hacemos 50 tazas al día.</p>
+        <form id="booking-form">
+          <label for="name">Tu nombre</label>
+          <input id="name" name="name" type="text" autocomplete="off">
+          <div class="row">
+            <div>
+              <label for="method">Preparación</label>
+              <select id="method" name="method">
+                <option>V60</option>
+                <option>Kyoto drip</option>
+                <option>Siphon</option>
+              </select>
+            </div>
+            <div>
+              <label for="cups">Tazas</label>
+              <input id="cups" name="cups" type="number" value="1">
+            </div>
+          </div>
+          <button type="submit">Reservar</button>
+        </form>
+        <p id="message" role="status" aria-live="polite"></p>
+      </section>
 
-    <section id="bookings">
-      <h2>Reservas de hoy</h2>
-      <p id="left"></p>
-      <ul id="booking-list"></ul>
-    </section>
+      <section id="bookings">
+        <h2>Reservas de hoy</h2>
+        <p id="left"></p>
+        <ul id="booking-list"></ul>
+      </section>
+    </div>
 
     <section id="tasting">
-      <h2>Cata del sábado</h2>
-      <p class="note">Cafés de Urrao en la barra, de 10:00 a. m. a 12:00 m. Ocho cupos, $45.000 por persona y máximo 2 cupos por nombre.</p>
-      <p id="seats-left"></p>
-      <form id="tasting-form">
-        <label for="tasting-name">Tu nombre</label>
-        <input id="tasting-name" name="tasting-name" type="text" autocomplete="off">
-        <label for="seats">Cupos</label>
-        <input id="seats" name="seats" type="number" value="1">
-        <button type="submit">Apartar</button>
-      </form>
-      <p id="tasting-message" role="status" aria-live="polite"></p>
-      <ul id="tasting-list"></ul>
+      <div class="wrap split">
+        <div>
+          <h2>Cata del sábado</h2>
+          <p class="note">Cafés de Urrao en la barra, de 10:00 a. m. a 12:00 m. Ocho cupos, $45.000 por persona y máximo 2 cupos por nombre.</p>
+          <p id="seats-left"></p>
+          <ul id="tasting-list"></ul>
+        </div>
+        <div>
+          <form id="tasting-form">
+            <label for="tasting-name">Tu nombre</label>
+            <input id="tasting-name" name="tasting-name" type="text" autocomplete="off">
+            <label for="seats">Cupos</label>
+            <input id="seats" name="seats" type="number" value="1">
+            <button type="submit">Apartar</button>
+          </form>
+          <p id="tasting-message" role="status" aria-live="polite"></p>
+        </div>
+      </div>
     </section>
 
     <section id="visits">
-      <h2>Visitas</h2>
-      <p id="visit-note" role="status">Buscando las visitas…</p>
-      <div id="visit-list"></div>
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Visitas</h2>
+          <p id="visit-note" role="status">Buscando las visitas…</p>
+        </div>
+        <div id="visit-list"></div>
+      </div>
     </section>
 
     <section id="hours">
-      <h2>Horario</h2>
-      <p>Todos los días, de 8:00 a. m. a 8:00 p. m.</p>
-      <p>Los sábados abrimos desde las 8:00 a. m. y hacemos la cata a las 10:00 a. m.</p>
+      <div class="wrap">
+        <h2>Horario</h2>
+        <p>Todos los días, de 8:00 a. m. a 8:00 p. m.</p>
+        <p>Los sábados abrimos desde las 8:00 a. m. y hacemos la cata a las 10:00 a. m.</p>
+      </div>
     </section>
   </main>
 
   <footer>
-    <p>Café La Ladera · Las reservas de esta página son un ensayo: quedan en tu navegador y no llegan al café.</p>
-    <p>Versión 1.1</p>
+    <div class="wrap">
+      <p>Café La Ladera · Las reservas de esta página son un ensayo: quedan en tu navegador y no llegan al café.</p>
+      <p>Versión 1.1</p>
+    </div>
   </footer>
 </body>
 </html>
