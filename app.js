@@ -1,6 +1,6 @@
 // Carta y reservas del día
 const products = [
-  { name: "V60", description: "Filtrado a mano, taza limpia y aromática.", price: 9000, reservable: true },
+  { name: "V60", description: "Filtrado a mano, taza limpia y aromática.", price: 10000, reservable: true },
   { name: "Kyoto drip", description: "Goteo en frío durante horas.", price: 12000, reservable: true },
   { name: "Siphon", description: "Preparado al vacío frente a ti.", price: 14000, reservable: true },
   { name: "Prensa francesa", description: "Sin reserva y sin límite, hasta que cerremos.", price: 5000, reservable: false },
