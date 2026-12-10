@@ -3,6 +3,7 @@ const products = [
   { name: "V60", description: "Filtrado a mano con grano de Urrao, taza limpia y floral.", price: 9000, reservable: true },
   { name: "Kyoto drip", description: "Goteo en frío durante horas.", price: 12000, reservable: true },
   { name: "Siphon", description: "Preparado al vacío frente a ti.", price: 14000, reservable: true },
+  { name: "Cold brew", description: "Café frio, reposado 18 horas", price: 11000, reservable: true },
   { name: "Prensa francesa", description: "Sin reserva y sin límite, hasta que cerremos.", price: 5000, reservable: false },
 ];
 const reservations = [{ name: "Ana", method: "Kyoto drip", cups: 2 }];
@@ -21,6 +22,7 @@ const bookingList = document.querySelector("#booking-list");
 
 // ===== Cómo se ve la carta =====
 const createCard = ({ name, description, price, reservable }) => {
+  console.log("card", name);
   const card = document.createElement("article");
   card.className = "product";
 
