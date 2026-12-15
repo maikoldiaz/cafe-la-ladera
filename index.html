@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+  <link rel="icon" href="cafe.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="logic.js" defer></script>
   <script src="app.js" defer></script>
@@ -59,7 +60,7 @@
             <button type="button" data-filter="walk-in" aria-pressed="false">Sin reserva</button>
           </div>
         </div>
-        <div id="product-list"></div>
+        <div id="product-list" aria-live="polite"></div>
       </div>
     </section>
 
@@ -73,11 +74,7 @@
           <div class="row">
             <div>
               <label for="method">Preparación</label>
-              <select id="method" name="method">
-                <option>V60</option>
-                <option>Kyoto drip</option>
-                <option>Siphon</option>
-              </select>
+              <select id="method" name="method"></select>
             </div>
             <div>
               <label for="cups">Tazas</label>
@@ -139,7 +136,7 @@
   <footer>
     <div class="wrap">
       <p>Café La Ladera · Las reservas de esta página son un ensayo: quedan en tu navegador y no llegan al café.</p>
-      <p>Versión 1.1</p>
+      <p>Versión 1.2 · La carta llega de nuestra API.</p>
     </div>
   </footer>
 </body>
