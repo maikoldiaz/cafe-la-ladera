@@ -17,6 +17,7 @@ const bookingList = document.querySelector("#booking-list");
 
 // ===== Cómo se ve la carta =====
 const createCard = ({ name, description, price, reservable }) => {
+  console.log("card", name);
   const card = document.createElement("article");
   card.className = "product";
 
