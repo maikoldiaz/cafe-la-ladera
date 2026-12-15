@@ -3,9 +3,9 @@
 La página del café: carta, reservas, cata del sábado, horario y las visitas de quienes ya pasaron. Es HTML, CSS y JavaScript sin instalar nada.
 
 ## Cómo abrirlo
-- Con doble clic en `index.html`. Las visitas muestran un aviso: solo se cargan cuando la página está publicada.
-- O con un servidor local desde esta carpeta: `python -m http.server 8000` y abre `http://localhost:8000`.
-- Publicada con GitHub Pages: la dirección sale en **Settings → Pages**.
+- La carta llega de nuestra API (`https://cafe-la-ladera-api.vercel.app/preparations`), y la API solo responde a la página del café: en local, a `localhost:5500`; publicada, a cualquier `*.vercel.app`.
+- En local, desde esta carpeta: `python -m http.server 5500` y abre `http://localhost:5500`. Con doble clic (`file://`) la carta muestra el aviso de error.
+- Publicada en Vercel: **Add New → Project**, importa este repositorio, sin framework ni comando de build, y **Deploy**.
 
 ## Lo que ya sabemos hacer
 
@@ -19,6 +19,7 @@ La página del café: carta, reservas, cata del sábado, horario y las visitas d
 | 6 · Validar y revisar | `label` con `for`, `alt`, foco visible, contraste, mensajes con texto; lista de revisión | `index.html`, `styles.css` (`:focus-visible`), `REVISION.md` |
 | 7 · Historia con Git | Un commit por cambio y por encuentro, `develop` y `main`, la etiqueta `v1.1`, `config.js` fuera del seguimiento | `git log --oneline --graph --all`, `.gitignore`, `config.example.js` |
 | 8 · Colaborar con pull requests | Tu visita en `visitas/<usuario>.json` llega por fork y pull request; la página pinta una tarjeta por archivo y omite los JSON inválidos | `visitas/`, `visits.js`, `logic.js`: `parseVisit` |
+| 9 · Leer una API | La carta sale de `GET /preparations` con `fetch`; avisos de «Cargando…» y de error con «Reintentar»; el selector de la reserva se llena con lo que se puede reservar | `app.js`: `API_URL`, `loadMenu`, `showNotice`, `fillMethods` |
 
 ## Las visitas
 Mira `visitas/README.md` para dejar la tuya. La página las lee con la API pública de GitHub; un archivo con JSON inválido se omite y la consola (F12) dice cuál fue.
