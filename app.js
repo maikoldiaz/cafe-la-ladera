@@ -1,11 +1,6 @@
-// Carta y reservas del día
-const products = [
-  { name: "V60", description: "Filtrado a mano con grano de Urrao, taza limpia y floral.", price: 9000, reservable: true },
-  { name: "Kyoto drip", description: "Goteo en frío durante horas.", price: 12000, reservable: true },
-  { name: "Siphon", description: "Preparado al vacío frente a ti.", price: 14000, reservable: true },
-  { name: "Cold brew", description: "Café frio, reposado 18 horas", price: 11000, reservable: true },
-  { name: "Prensa francesa", description: "Sin reserva y sin límite, hasta que cerremos.", price: 5000, reservable: false },
-];
+// La carta llega de nuestra API (solo esta ruta: GET /preparations). Las reservas siguen siendo un ensayo en la página.
+const API_URL = "https://cafe-la-ladera-api.vercel.app";
+let products = [];
 const reservations = [{ name: "Ana", method: "Kyoto drip", cups: 2 }];
 const tasting = [{ name: "Ana", seats: 2 }];
 
@@ -83,6 +78,57 @@ const show = (box, type, text) => {
   box.textContent = start[type] + text;
 };
 
+// Un aviso en el lugar de la carta (cargando, error); con botón si se puede reintentar.
+const showNotice = (type, text, withRetry) => {
+  const notice = document.createElement("p");
+  notice.className = type;
+  notice.textContent = text;
+  if (withRetry) {
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "retry";
+    retry.textContent = "Reintentar";
+    notice.append(" ", retry);
+  }
+  productList.replaceChildren(notice);
+};
+
+// Mientras no haya carta, no se filtra ni se reserva.
+const setReady = (ready) => {
+  filters.querySelectorAll("button").forEach((b) => (b.disabled = !ready));
+  form.querySelectorAll("input, select, button").forEach((field) => (field.disabled = !ready));
+};
+
+// El selector de la reserva se llena con lo que la API dice que se puede reservar.
+const fillMethods = (list) => {
+  methodField.replaceChildren();
+  list.filter((p) => p.reservable).forEach(({ name }) => {
+    const option = document.createElement("option");
+    option.textContent = name;
+    methodField.append(option);
+  });
+};
+
+const loadMenu = async () => {
+  setReady(false);
+  showNotice("loading", "Cargando la carta…", false);
+  try {
+    const response = await fetch(`${API_URL}/preparations`);
+    if (!response.ok) throw new Error(`La API respondió ${response.status}`);
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error("La API no devolvió una lista");
+    // Nos quedamos solo con lo que pinta la tarjeta.
+    products = data.map(({ name, description, price, reservable }) => ({ name, description, price, reservable }));
+    filters.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === "all")));
+    renderProducts(products);
+    fillMethods(products);
+    setReady(true);
+  } catch (error) {
+    console.warn(`No se pudo cargar la carta: ${error.message}`);
+    showNotice("error", "No pudimos traer la carta. Revisa tu conexión e inténtalo de nuevo.", true);
+  }
+};
+
 // ===== Eventos: se conectan una sola vez =====
 
 // Filtros: un solo listener en el contenedor (delegación).
@@ -98,6 +144,10 @@ filters.addEventListener("click", (event) => {
 
 // Botones «Reservar» de las tarjetas: también por delegación, porque las tarjetas se vuelven a crear.
 productList.addEventListener("click", (event) => {
+  if (event.target.closest("button.retry")) {
+    loadMenu();
+    return;
+  }
   const button = event.target.closest("button.reserve");
   if (!button) return;
   methodField.value = button.dataset.name;
@@ -126,7 +176,7 @@ form.addEventListener("submit", (event) => {
   nameField.focus();
 });
 
-renderProducts(products);
+loadMenu();
 renderBookings();
 
 // ===== La cata del sábado =====
